@@ -65,13 +65,20 @@ if (navToggle && navLinks) {
         });
     };
 
-    const navH = () => document.getElementById("site-nav")?.offsetHeight || 68;
+    // Measure once and cache: reading offsetHeight inside the scroll handler
+    // forces a synchronous layout (forced reflow) on every frame.
+    let navHeight = 68;
+    const measureNav = () => {
+        const nav = document.getElementById("site-nav");
+        navHeight = nav ? nav.offsetHeight : 68;
+    };
+    measureNav();
 
     const update = () => {
         ticking = false;
         if (locked) return;
 
-        const probe = navH() + 80;
+        const probe = navHeight + 80;
         const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
         let active = items[0];
 
@@ -104,8 +111,8 @@ if (navToggle && navLinks) {
         if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
 
-    window.addEventListener("resize", update);
-    window.addEventListener("load", update);
+    window.addEventListener("resize", () => { measureNav(); update(); });
+    window.addEventListener("load", () => { measureNav(); update(); });
     update();
 })();
 
