@@ -195,6 +195,10 @@ if (heroVideo) {
 
     heroVideo.muted = true; // required for autoplay in all browsers
 
+    // The last part of the video is our own title card, centred on screen: the headline steps aside for it
+    const CARD_AT = 18.05;
+    heroVideo.addEventListener("timeupdate", () => hero.classList.toggle("is-card", heroVideo.currentTime >= CARD_AT && !heroVideo.paused));
+
     const safePlay = () => {
         const p = heroVideo.play();
         if (p && typeof p.catch === "function") p.catch(() => {});
@@ -208,6 +212,7 @@ if (heroVideo) {
 
     if (reduced) {
         // Reduced motion: show the still poster, no playback, no sound button
+        if (heroVideo.dataset.still) heroVideo.poster = heroVideo.dataset.still;
         heroVideo.removeAttribute("autoplay");
         heroVideo.preload = "none";
         heroVideo.pause();
@@ -291,7 +296,7 @@ window.vsConsent = { status: () => getConsent() || "unset" };
             </span>
             <div class="consent-body">
                 <p class="consent-title">Cookies &amp; storage</p>
-                <p class="consent-text">We only use a small piece of browser storage to make the site work, like remembering that you've left a review. No ads and no tracking. <a href="/privacy#cookies">Learn more</a></p>
+                <p class="consent-text">If you accept, we count page visits without names, accounts or IP addresses, and remember that you've left a review. No ads. <a href="/privacy#cookies">Learn more</a></p>
             </div>
             <div class="consent-actions">
                 <button type="button" class="consent-btn consent-btn--ghost" data-consent="declined">Decline</button>
@@ -304,7 +309,7 @@ window.vsConsent = { status: () => getConsent() || "unset" };
                 const choice = btn.dataset.consent;
                 setConsent(choice);
                 if (choice === "declined") {
-                    try { localStorage.removeItem("vs_reviewed"); } catch { /* ignore */ }
+                    try { localStorage.removeItem("vs_reviewed"); sessionStorage.removeItem("vs_visit"); } catch { /* ignore */ }
                 }
                 document.dispatchEvent(new CustomEvent("vs:consent", { detail: choice }));
                 hide();

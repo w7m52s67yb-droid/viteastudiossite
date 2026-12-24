@@ -32,8 +32,8 @@
     <div class="nav-links" id="nav-links">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/#community">Community</a>
         <a href="/events">Events</a>
+        <a href="/careers">Careers</a>
     </div>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
@@ -51,7 +51,7 @@
 
         <p class="page-hero-lede">
             How Vitea Studios handles information on this website.
-            Last updated September 28, 2026.
+            Last updated December 24, 2026.
         </p>
     </div>
 </header>
@@ -67,6 +67,7 @@
                 <li><a href="#cookies">Cookies and storage</a></li>
                 <li><a href="#use">How we use information</a></li>
                 <li><a href="#public">Public reviews</a></li>
+                <li><a href="#careers">Job applications</a></li>
                 <li><a href="#third">Third parties</a></li>
                 <li><a href="#retention">Retention</a></li>
                 <li><a href="#choices">Your choices</a></li>
@@ -83,8 +84,8 @@
                 <p class="eyebrow">The short version</p>
                 <ul>
                     <li>You don't need an account to use this site.</li>
-                    <li>The only place you can submit information is the public review form.</li>
-                    <li>We use browser storage only to remember your cookie choice and that you've left a review. No ads and no tracking.</li>
+                    <li>You can send us information in two places: the public review form and the careers form, which only our team can read.</li>
+                    <li>If you accept, we count page visits without names, accounts or IP addresses. No ads, and we don't follow you to other sites.</li>
                     <li>We don't sell your personal information or use it for advertising.</li>
                 </ul>
             </div>
@@ -98,6 +99,9 @@
                 <h2>Information we collect</h2>
                 <ul>
                     <li><strong>Reviews you submit.</strong> If you leave a review, we store the display name you enter, your star rating, your review text, and the date and time it was posted.</li>
+                    <li><strong>Applications.</strong> If you apply for a role on the Careers page, we store what you enter: your Discord and Roblox usernames, your email if you add one, your time zone, the hours you can give, your answers, and for some roles a link to your work or channel and its follower count.</li>
+                    <li><strong>Visit counts.</strong> Only if you accept on the cookie popup, we store one line per page you open: the page, the time, the website you came from, whether you're on a phone, tablet or computer, and your device's time zone. It has no name, account, IP address or ID that links your visits together.</li>
+                    <li><strong>Security reports.</strong> Requests for pages that only attack tools look for, failed sign-ins to our admin panel and automated form submissions are noted with the time and the page. No IP address or name is stored.</li>
                     <li><strong>Browser storage.</strong> A small amount of information is saved in your browser's local storage. See "Cookies and browser storage" below for details.</li>
                     <li><strong>Technical data.</strong> Like most websites, our hosting provider may automatically process standard technical information, such as your IP address, browser type, device type and the pages requested, in order to deliver the site and keep it secure.</li>
                     <li><strong>Emails.</strong> If you email us, we receive your email address and anything else you choose to include.</li>
@@ -107,18 +111,21 @@
 
             <div class="policy-block" id="cookies">
                 <h2>Cookies and browser storage</h2>
-                <p>This site doesn't set advertising or tracking cookies. It uses your browser's local storage for two small things, both of which stay on your device and don't identify you:</p>
+                <p>This site doesn't set advertising or tracking cookies. It uses your browser's storage for three small things, which stay on your device and don't identify you:</p>
                 <ul>
                     <li><code>vs_cookie_consent</code> remembers whether you accepted or declined on our cookie popup.</li>
                     <li><code>vs_reviewed</code> remembers that you've left a review, so the review form isn't shown again. We only save this if you haven't declined.</li>
+                    <li><code>vs_visit</code> marks that this visit was already counted. We only save it if you accept, and it's gone when you close the tab.</li>
                 </ul>
-                <p>You can change your choice at any time using "Cookie settings" in the footer. Declining removes the <code>vs_reviewed</code> flag. You can also clear this data through your browser's site settings.</p>
+                <p>You can change your choice at any time using "Cookie settings" in the footer. Declining removes the <code>vs_reviewed</code> and <code>vs_visit</code> flags and stops visit counting. You can also clear this data through your browser's site settings.</p>
             </div>
 
             <div class="policy-block" id="use">
                 <h2>How we use information</h2>
                 <ul>
                     <li>To display reviews and calculate the average rating.</li>
+                    <li>To review applications and contact the people who sent them.</li>
+                    <li>To see which pages people use and where they come from.</li>
                     <li>To operate, secure and troubleshoot the website.</li>
                     <li>To reply to messages you send us.</li>
                 </ul>
@@ -130,24 +137,31 @@
                 <p>Anything you put in a review, including the display name, can be seen by anyone who visits the site. Please don't include personal information you wouldn't want made public, such as your real name, contact details or social media handles. A basic automatic filter blocks some inappropriate language, but it isn't perfect.</p>
             </div>
 
+            <div class="policy-block" id="careers">
+                <h2>Job applications</h2>
+                <p>Applications aren't public. Only the people who run Vitea Studios can read them, and they may add a private note or a status to yours. We contact you on Discord, or by email if you gave us one. You need to be 13 or older to apply. Please don't send passwords, ID documents or anyone else's personal information.</p>
+            </div>
+
             <div class="policy-block" id="third">
                 <h2>Third parties</h2>
                 <ul>
-                    <li><strong>Google Firebase.</strong> Reviews are stored in a Firebase Realtime Database. On pages that show or accept reviews, your browser connects directly to Google's servers, which may receive technical data such as your IP address as part of that connection.</li>
+                    <li><strong>Google Firebase.</strong> Reviews, applications, visit counts, security reports and some page content are stored in a Firebase Realtime Database. When a page uses it, your browser connects directly to Google's servers, which may receive technical data such as your IP address as part of that connection.</li>
                     <li><strong>Midnight Webs.</strong> Our website is powered and hosted by <a href="https://midnightwebs.com" target="_blank" rel="noopener">Midnight Webs</a>, who may process the technical data described above.</li>
+                    <li><strong>Roblox statistics.</strong> The homepage shows live player numbers through RoProxy and RoTunnel, public services that pass on Roblox data. Your browser connects to them when the games section is on screen, and they may receive your IP address as part of that connection.</li>
                     <li><strong>Links to other sites.</strong> This site links to Discord, YouTube, Roblox and X (Twitter). When you follow one of those links you leave our site, and the other service's privacy policy applies.</li>
                 </ul>
             </div>
 
             <div class="policy-block" id="retention">
                 <h2>Retention</h2>
-                <p>Reviews are kept until they are removed, for example at your request. Technical data held by our hosting provider is kept according to that provider's own practices. Data in your browser's local storage stays on your device until you clear it.</p>
+                <p>Reviews are kept until they are removed, for example at your request. Applications are kept while we consider them and for future openings, until we delete them or you ask us to. Visit counts and security reports are kept until we clear them. Technical data held by our hosting provider is kept according to that provider's own practices. Data in your browser's local storage stays on your device until you clear it.</p>
             </div>
 
             <div class="policy-block" id="choices">
                 <h2>Your choices</h2>
                 <ul>
                     <li><strong>Remove a review.</strong> Email us with the display name and approximate date of your review and we'll remove it.</li>
+                    <li><strong>Remove an application.</strong> Email us with your Discord username and the role, and we'll delete it.</li>
                     <li><strong>Cookie settings.</strong> Use "Cookie settings" in the footer to accept or decline, or clear the stored data through your browser's settings. Doing so may show the review form again.</li>
                     <li><strong>Other requests.</strong> Depending on where you live, you may have additional rights over your personal information, such as access or deletion. Contact us and we'll do our best to help.</li>
                 </ul>
@@ -155,7 +169,7 @@
 
             <div class="policy-block" id="children">
                 <h2>Children</h2>
-                <p>Many people who play Roblox are young. This site isn't designed to collect personal information from children, and we don't knowingly collect personal information from children under 13 (or the minimum age in your country). Because reviews are public, children should ask a parent or guardian before posting one. If you believe a child's personal information appears on this site, email us and we'll remove it.</p>
+                <p>Many people who play Roblox are young. This site isn't designed to collect personal information from children, and we don't knowingly collect personal information from children under 13 (or the minimum age in your country). Because reviews are public, children should ask a parent or guardian before posting one. Applications are only for people aged 13 or older. If you believe a child's personal information appears on this site, email us and we'll remove it.</p>
             </div>
 
             <div class="policy-block" id="security">
@@ -200,6 +214,8 @@
 </footer>
 
 <script src="/script.js"></script>
+<script src="/vs-config.js"></script>
+<script src="/site.js"></script>
 
 </body>
 </html>

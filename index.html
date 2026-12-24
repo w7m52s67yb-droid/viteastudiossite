@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Vitea Studios is a Roblox development group building large-scale modded experiences with consistent updates, strong retention, and a growing community of 1,000,000+ members.">
+    <meta name="description" content="Vitea Studios is a Roblox development group building large-scale experiences with consistent updates, strong retention, and a growing community of 1,000,000+ members.">
     <meta name="theme-color" content="#08090b">
     <meta name="color-scheme" content="dark">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Vitea Studios">
-    <meta property="og:description" content="A Roblox development group building large-scale modded experiences with consistent updates and a thriving community.">
+    <meta property="og:description" content="A Roblox development group building large-scale experiences with consistent updates and a thriving community.">
     <meta property="og:image" content="favicon-512.png">
     <meta property="og:type" content="website">
 
@@ -23,7 +23,7 @@
 
     <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="hero-poster.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="media/hero-poster.webp" as="image" fetchpriority="high">
 
     <!-- Critical, above-the-fold CSS (nav + hero), mirrored from style.css.
          The full stylesheet is loaded right after, without blocking first paint. -->
@@ -768,8 +768,8 @@
     </style>
 
     <!-- Full stylesheet: preloaded in parallel, applied without blocking rendering -->
-    <link rel="preload" href="style.css?v=md3" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="style.css?v=md3"></noscript>
+    <link rel="preload" href="style.css?v=20261224b" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="style.css?v=20261224b"></noscript>
 </head>
 <body class="home">
 
@@ -784,8 +784,8 @@
     <div class="nav-links" id="nav-links">
         <a href="#top" class="nav-active" aria-current="location">Home</a>
         <a href="#projects">Projects</a>
-        <a href="#partnerships">Partnerships</a>
         <a href="/events">Events</a>
+        <a href="/careers">Careers</a>
     </div>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
@@ -800,8 +800,9 @@
     <div class="showreel-media">
         <video class="showreel-video" id="hero-video"
                autoplay muted loop playsinline preload="auto"
-               poster="hero-poster.webp" aria-hidden="true" tabindex="-1">
-            <source src="PLS_DONATE_V__.mp4" type="video/mp4">
+               poster="media/hero-poster.webp" data-still="media/hero-still.webp" aria-hidden="true" tabindex="-1">
+            <source src="media/hero-720.mp4" type="video/mp4" media="(max-width: 900px)">
+            <source src="media/hero-1080.mp4" type="video/mp4">
         </video>
 
         <button class="ctrl is-off" id="sound-toggle" type="button" aria-label="Turn video sound on">
@@ -820,7 +821,7 @@
 
             <p class="showreel-lede">
                 Vitea Studios is a Roblox development group focused on building
-                large-scale modded experiences with consistent updates,
+                large-scale experiences with consistent updates,
                 strong retention, and strong engagement.
             </p>
 
@@ -850,12 +851,12 @@
                 <dd>22,000,000+</dd>
             </div>
             <div class="stat">
-                <dt>Peak concurrent players (CCU)</dt>
-                <dd>6,000+</dd>
+                <dt>Peak concurrent players</dt>
+                <dd>10,000+</dd>
             </div>
             <div class="stat">
                 <dt>Discord members</dt>
-                <dd>5,000+</dd>
+                <dd>2,500+</dd>
             </div>
             <div class="stat">
                 <dt>YouTube subscribers</dt>
@@ -874,7 +875,7 @@
             <article class="card card--lead span-7 row-2">
                 <div class="card-body">
                     <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span>01 — Active</p>
-                    <h3>PLS DONATE MODDED</h3>
+                    <h3>PLS DONATE V</h3>
                     <p class="card-text">
                         Our only actively maintained project. It has reached over
                         8,000,000 visits and continues to receive updates and
@@ -913,10 +914,6 @@
                     <span class="metric metric--sm">7,000,000+</span>
                     <span class="metric-label">Total visits</span>
                 </div>
-                <div class="chips">
-                    <span class="chip">Growth driver</span>
-                    <span class="chip">High engagement</span>
-                </div>
             </article>
 
             <article class="card span-5">
@@ -931,10 +928,6 @@
                     <span class="metric metric--sm">6,000,000+</span>
                     <span class="metric-label">Total visits</span>
                 </div>
-                <div class="chips">
-                    <span class="chip">Real Robux donations</span>
-                    <span class="chip">Community driven</span>
-                </div>
             </article>
 
             <article class="card card--wide span-12">
@@ -946,10 +939,6 @@
                         experiment, and improve our development process. It contributed
                         valuable experience that shaped our later successful games.
                     </p>
-                    <div class="chips">
-                        <span class="chip">Learning ground</span>
-                        <span class="chip">Process improvement</span>
-                    </div>
                 </div>
 
                 <div class="card-metric">
@@ -962,44 +951,27 @@
     </div>
 </section>
 
-<section id="spotlight" class="md" aria-labelledby="spotlight-title">
+<section id="games" class="games" aria-labelledby="games-title">
     <div class="wrap">
-        <article class="card md-frame" aria-label="MODDED DONATIONS live frame">
+        <div class="games-head">
+            <h2 id="games-title">Pick a game</h2>
+            <p>Real gameplay from what we've been building.</p>
+        </div>
 
-            <header class="md-head">
-                <div class="md-title">
-                    <h2 id="spotlight-title">MODDED DONATIONS</h2>
-                </div>
-            </header>
-
-            <div class="md-gallery" id="mdGallery" role="region" aria-roledescription="carousel" aria-label="MODDED DONATIONS thumbnails" tabindex="0">
-                <div class="md-slides">
-                    <figure class="md-slide is-active" aria-hidden="false"><img src="modded-donations/thumb-1.webp" alt="MODDED DONATIONS: a noob begging next to a pro standing on a pile of cash" width="768" height="432" decoding="async"></figure>
-                    <figure class="md-slide" aria-hidden="true"><img src="modded-donations/thumb-2.webp" alt="MODDED DONATIONS: from poor to super rich" width="768" height="432" loading="lazy" decoding="async"></figure>
-                    <figure class="md-slide" aria-hidden="true"><img src="modded-donations/thumb-3.webp" alt="MODDED DONATIONS: a player leaning on a donation stand" width="768" height="432" loading="lazy" decoding="async"></figure>
-                </div>
-                <button class="md-arrow md-prev" type="button" aria-label="Previous thumbnail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button class="md-arrow md-next" type="button" aria-label="Next thumbnail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-                <span class="md-count" id="mdCount" aria-live="polite">01 / 03</span>
-                <span class="md-progress" aria-hidden="true"><i></i></span>
+        <!-- Filled in by games.js. The markup below is what shows without JavaScript. -->
+        <div class="stage" id="gameStage" aria-live="polite">
+            <div class="stage-media" id="gameMedia">
+                <img src="media/snipe.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
             </div>
-
-            <div class="md-live">
-                <div class="md-stats" aria-label="Live stats for MODDED DONATIONS on Roblox">
-                    <p class="md-stats-top"><span class="dot dot--live" id="mdDot" aria-hidden="true"></span>Live stats</p>
-                    <dl class="md-row" aria-live="off">
-                        <div class="md-stat md-stat--main"><dd class="od" id="mdCcu" aria-label="—">—</dd><dt>Playing now</dt></div>
-                        <div class="md-stat"><dd class="od" id="mdVisits" aria-label="—">—</dd><dt>Visits</dt></div>
-                        <div class="md-stat"><dd class="od" id="mdFavs" aria-label="—">—</dd><dt>Favorites</dt></div>
-                    </dl>
-                </div>
-                <span class="md-updated" id="mdStatus">Connecting to Roblox…</span>
-                <div class="md-actions">
-                    <a class="btn" href="https://www.roblox.com/games/100075488693161/MODDED-DONATIONS" target="_blank" rel="noopener">Play on Roblox</a>
-                </div>
+            <div class="stage-info">
+                <p class="stage-state" id="gameState">Coming soon</p>
+                <h3 id="gameName">Snipe for Baddies</h3>
+                <p class="stage-text" id="gameText">Line up the shot, crack the egg and see who you get. 20 worlds, rival raids and a club that grows with you.</p>
+                <dl class="stage-stats" id="gameStats" hidden></dl>
+                <a class="btn" id="gameLink" href="https://discord.gg/pdv" target="_blank" rel="noopener">Get told when it launches</a>
             </div>
-
-        </article>
+        </div>
+        <div class="shelf" id="gameShelf" role="group" aria-label="Choose a game"></div>
     </div>
 </section>
 
@@ -1014,7 +986,7 @@
                 <h3 class="card-title-lg">Built to last, not to trend.</h3>
                 <p class="card-text">
                     Vitea Studios is a Roblox development group built around creating,
-                    scaling, and maintaining modded experiences. With a growing
+                    scaling, and maintaining experiences. With a growing
                     audience of over 1,000,000 members, our focus is on long-term project
                     success, consistent updates, and building games that retain players
                     over time rather than chasing short-term trends.
@@ -1047,36 +1019,19 @@
             <article class="card card--stat span-5">
                 <p class="eyebrow">03 — Portfolio</p>
                 <div class="card-metric">
-                    <span class="metric">4</span>
-                    <span class="metric-label">Modded experiences shipped</span>
+                    <span class="metric">7</span>
+                    <span class="metric-label">Experiences shipped</span>
                 </div>
                 <div class="pips" aria-hidden="true">
+                    <span class="pip pip--on"></span>
+                    <span class="pip pip--on"></span>
                     <span class="pip pip--on"></span>
                     <span class="pip"></span>
                     <span class="pip"></span>
                     <span class="pip"></span>
+                    <span class="pip"></span>
                 </div>
-                <p class="card-note">1 actively maintained</p>
-            </article>
-
-            <h3 class="bento-label">What's next</h3>
-
-            <article class="card card--next span-6">
-                <span class="card-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
-                </span>
-                <p class="eyebrow">04 — Next</p>
-                <h3>Original, non-modded games</h3>
-                <p class="card-text">These projects require significant time and resources, so we're taking a slow and steady approach.</p>
-            </article>
-
-            <article class="card card--next span-6">
-                <span class="card-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-                </span>
-                <p class="eyebrow">05 — Next</p>
-                <h3>A cybersecurity project</h3>
-                <p class="card-text">A field we're passionate about and eager to develop further.</p>
+                <p class="card-note">3 actively maintained</p>
             </article>
 
         </div>
@@ -1088,18 +1043,27 @@
         <div class="partnerships-heading">
             <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span>Working together</p>
             <h2 id="partnerships-title">Partnerships</h2>
-            <p class="partnerships-intro">Good work is built with good people. Meet the team behind our website.</p>
+            <p class="partnerships-intro">Good work is built with good people. Meet who we work with.</p>
         </div>
 
-        <a class="partner-card" href="https://midnightwebs.com" target="_blank" rel="noopener" aria-label="Midnight Webs, website powered and hosted by Midnight Webs">
-            <span class="partner-mark"><img src="midnight-webs-mark.webp" alt="Midnight Webs monogram" loading="lazy" decoding="async" width="620" height="400"></span>
-            <span class="partner-copy">
-                <span class="partner-label">Website powered &amp; hosted by</span>
-                <span class="partner-name">Midnight Webs</span>
-                <span class="partner-description">A web partner supporting our online presence.</span>
-            </span>
-            <span class="partner-visit">Visit site <span aria-hidden="true">↗</span></span>
-        </a>
+        <div class="partners" id="partners">
+            <a class="partner" href="https://midnightwebs.com" target="_blank" rel="noopener">
+                <span class="partner-logo"><img src="midnight-webs-mark.webp" alt="" loading="lazy" decoding="async" width="620" height="400"></span>
+                <span class="partner-body">
+                    <span class="partner-title">Midnight Webs</span>
+                    <span class="partner-text">Builds and hosts this website.</span>
+                </span>
+                <span class="partner-host">midnightwebs.com</span>
+            </a>
+            <a class="partner" href="https://axsoc.onrender.com" target="_blank" rel="noopener">
+                <span class="partner-logo"><img src="partners/axsoc-logo.webp" alt="" loading="lazy" decoding="async" width="140" height="136"></span>
+                <span class="partner-body">
+                    <span class="partner-title">AxSOC</span>
+                    <span class="partner-text">Cybersecurity.</span>
+                </span>
+                <span class="partner-host">axsoc.onrender.com</span>
+            </a>
+        </div>
     </div>
 </section>
 
@@ -1118,7 +1082,7 @@
                 </span>
                 <span class="tile-text">
                     <span class="tile-name">Discord</span>
-                    <span class="tile-detail">5,000+ members</span>
+                    <span class="tile-detail">2,500+ members</span>
                 </span>
                 <svg class="tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
@@ -1205,8 +1169,10 @@
     </div>
 </footer>
 
-<script src="script.js" defer></script>
-<script src="modded-stats.js?v=md3" defer></script>
+<script src="script.js?v=20261224b" defer></script>
+<script src="vs-config.js?v=20261224b" defer></script>
+<script src="site.js?v=20261224b" defer></script>
+<script src="games.js?v=20261224b" defer></script>
 
 </body>
 </html>
