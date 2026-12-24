@@ -347,9 +347,8 @@ window.vsConsent = { status: () => getConsent() || "unset" };
 })();
 
 /* ================================================
-   REVIEWS — Firebase Realtime Database
+   REVIEWS — stored in Supabase (see site.js)
    ================================================ */
-const DB_URL    = "https://vswebsitestore-default-rtdb.firebaseio.com";
 const REVIEWED_KEY = "vs_reviewed";   // localStorage flag
 
 /* --- Profanity filter (basic) --- */
@@ -426,25 +425,14 @@ function shake(el) {
     setTimeout(() => { el.style.outline = ""; el.style.animation = ""; }, 800);
 }
 
-/* --- Fetch reviews from Firebase --- */
+/* --- Fetch reviews --- */
 async function loadReviews() {
-    try {
-        const res  = await fetch(`${DB_URL}/reviews.json`);
-        const data = await res.json();
-        if (!data) return [];
-        return Object.values(data).sort((a,b) => b.ts - a.ts);
-    } catch { return []; }
+    const rows = await window.VS.read("reviews", "select=name,stars,text,created_at&order=created_at.desc&limit=200") || [];
+    return rows.map(r => ({ ...r, date: new Date(r.created_at).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" }) }));
 }
 
-/* --- Save review to Firebase --- */
-async function saveReview(review) {
-    const res = await fetch(`${DB_URL}/reviews.json`, {
-        method:  "POST",
-        headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify(review)
-    });
-    if (!res.ok) throw new Error("Save failed");
-}
+/* --- Save review (the database adds the date) --- */
+const saveReview = review => window.VS.add("reviews", review);
 
 /* --- Build a review card element --- */
 function makeCard(r) {
@@ -528,9 +516,7 @@ if (submitBtn) {
             await saveReview({
                 name,
                 stars: selectedStars,
-                text,
-                date: new Date().toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" }),
-                ts:   Date.now()
+                text
             });
 
             markReviewed();
@@ -548,12 +534,12 @@ if (submitBtn) {
     });
 }
 
-/* --- Init --- */
-(async () => {
+/* --- Init (once site.js, which loads after this file, is ready) --- */
+document.addEventListener("DOMContentLoaded", async () => {
     // Only pages that show or accept reviews should talk to the database
     if (!document.getElementById("reviews-track") && !document.querySelector(".review-form-card")) return;
 
     checkReviewedUI();
     const reviews = await loadReviews();
     renderReviews(reviews);
-})();
+});

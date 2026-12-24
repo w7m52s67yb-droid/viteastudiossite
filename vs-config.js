@@ -1,7 +1,7 @@
 /* Public settings for the site and the admin panel.
-   apiKey is the Firebase "Web API key" (Firebase console → Project settings → General).
-   It is meant to be public: what people can read or write is decided by firebase/database.rules.json. */
+   The key is the Supabase "publishable" key. It is meant to be public: what people can read or
+   write is decided by the policies in supabase/schema.sql. Never put a secret key here. */
 window.VS_CONFIG = {
-    db: "https://vswebsitestore-default-rtdb.firebaseio.com",
-    apiKey: ""
+    url: "https://qjmwvjqvkmweakaqsjld.supabase.co",
+    key: "sb_publishable_bKFroK4bhNH-mJ2SAK6Zdw_NuveB3ry"
 };

@@ -1,15 +1,20 @@
 /* The "Pick a game" section: a stage with real gameplay, a shelf to switch games, and live Roblox numbers.
-   Games come from the admin panel (site/frames), or from VS.defaults in site.js until something is saved there. */
+   Games come from the admin panel; the list below is only used when the database can't be reached. */
 (() => {
     const stage = document.getElementById("gameStage");
     if (!stage) return;
-    const { el, safeUrl, sorted, read, defaults } = window.VS;
+    const { el, safeUrl, read } = window.VS;
     const $ = id => document.getElementById(id);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const nf = new Intl.NumberFormat("en-US");
     const DISCORD = "https://discord.gg/pdv", GROUP = "https://www.roblox.com/communities/875732740/Vitea-Studios#!/about";
 
-    let games = defaults.frames;
+    let games = [
+        { id: "snipe", name: "Snipe for Baddies", text: "Line up the shot, crack the egg and see who you get. 20 worlds, rival raids and a club that grows with you.", image: "/media/snipe.webp", video: "/media/snipe.mp4" },
+        { id: "microwave", name: "Microwave an Egg", text: "The hotter it gets, the rarer the pet. Open the door too late and the whole thing blows up.", image: "/media/microwave.webp", video: "/media/microwave.mp4" },
+        { id: "eggs", name: "Catch Falling Eggs", text: "Run under the rain with a basket on your head, stack a wobbling tower and hatch it all at once.", image: "/media/eggs.webp", video: "/media/eggs.mp4" },
+        { id: "donations", name: "PLS DONATE V", text: "Set up a stand, ask nicely and go from broke to billionaire with robux that aren't real.", image: "/modded-donations/thumb-3.webp", place_id: "100075488693161", universe_id: "10772901269" }
+    ];
     const live = {};      // universeId → { playing, visits, favs } | "hidden" (Roblox says it isn't public)
     let cur = 0;
 
@@ -39,8 +44,8 @@
 
     /* ---------- Stage ---------- */
     function showStats(g) {
-        const s = g.universeId && live[g.universeId], box = $("gameStats"), state = $("gameState"), link = $("gameLink");
-        const place = /^\d+$/.test(g.placeId || "") ? `https://www.roblox.com/games/${g.placeId}` : "";
+        const s = g.universe_id && live[g.universe_id], box = $("gameStats"), state = $("gameState"), link = $("gameLink");
+        const place = /^\d+$/.test(g.place_id || "") ? `https://www.roblox.com/games/${g.place_id}` : "";
         const on = s && s !== "hidden";
         state.classList.toggle("is-live", !!on);
         box.hidden = !on;
@@ -104,7 +109,7 @@
     const HOSTS = ["games.rotunnel.com", "games.roproxy.com"];
     let last = 0, busy = false;
     async function refresh() {
-        const ids = [...new Set(games.map(g => g.universeId).filter(u => /^\d+$/.test(u || "")))];
+        const ids = [...new Set(games.map(g => g.universe_id).filter(u => /^\d+$/.test(u || "")))];
         if (!ids.length || busy || !visible || document.hidden || Date.now() - last < 15000) return;
         busy = true;
         for (const h of HOSTS) {
@@ -129,9 +134,9 @@
     document.addEventListener("visibilitychange", refresh);
 
     build();
-    read("site/frames").then(data => {
+    read("frames", "select=*&order=position").then(data => {
         if (!data) return;
-        const list = sorted(data).filter(g => g.visible !== false && g.name && safeUrl(g.image));
+        const list = data.filter(g => safeUrl(g.image));
         document.getElementById("games").hidden = !list.length; // everything hidden from the panel
         if (list.length) { games = list; cur = 0; last = 0; build(); refresh(); }
     });

@@ -1,6 +1,6 @@
 /* Careers: role picker + application form. The same limits are enforced again by the database rules. */
 (() => {
-    const { read, send, NOW, report, ready } = window.VS;
+    const { read, add, report, ready } = window.VS;
     const form = document.getElementById("apply"), msg = document.getElementById("formMsg"), btn = document.getElementById("applyBtn");
     const f = n => form.elements[n];
     const MIN = { youtube: 500, tiktok: 1000 };
@@ -66,21 +66,23 @@
             report("bot", "Application form"); msg.textContent = "That was too quick. Wait a few seconds and send it again."; msg.classList.add("is-bad"); return;
         }
         const v = n => f(n).value.trim(), role = v("role"), discord = v("discord").replace(/^@/, "").toLowerCase();
-        const a = { t: NOW, role, discord, roblox: v("roblox").replace(/^@/, ""), zone: v("zone"), hours: +v("hours"), about: v("about"), why: v("why"), age: true, status: "new" };
+        const a = { role, discord, roblox: v("roblox").replace(/^@/, ""), zone: v("zone"), hours: +v("hours"), about: v("about"), why: v("why"), age_ok: true };
         if (v("email")) a.email = v("email");
         if (role === "developer") { a.work = v("work"); a.skill = v("skill"); }
         if (role === "creator") { a.platform = v("platform"); a.channel = v("channel"); a.followers = Math.floor(+v("followers")); }
         btn.disabled = true; btn.textContent = "Sending…";
         try {
-            await send("PUT", `applications/${role}_${discord.replaceAll(".", ",")}`, a);
+            await add("applications", a);
             const done = document.getElementById("applyDone");
             document.getElementById("doneText").textContent = `We got your ${NAMES[role]} application. If it's a match, we'll message ${discord} on Discord.`;
             form.hidden = true; done.hidden = false; done.focus();
         } catch (err) {
             msg.classList.add("is-bad");
-            msg.textContent = err.status === 401 || err.status === 403
-                ? "This application wasn't accepted. The usual reason is that you already applied for this role with this Discord name. If not, message us on Discord."
-                : "Your application wasn't sent. Check your connection and press the button again; nothing you typed is lost.";
+            msg.textContent = err.code === "23505"
+                ? `You already applied for ${NAMES[role]} with this Discord name. We'll get back to you there.`
+                : err.status >= 400 && err.status < 500
+                    ? "This application wasn't accepted. The role may have just closed. Message us on Discord if you think that's a mistake."
+                    : "Your application wasn't sent. Check your connection and press the button again; nothing you typed is lost.";
         }
         btn.disabled = false; btn.textContent = "Send application";
     });
@@ -91,12 +93,12 @@
     }
 
     // which roles are open
-    Promise.all([read("site/careers"), read("site/settings/applications")]).then(([roles, on]) => {
+    Promise.all([read("roles"), read("settings")]).then(([roles, settings]) => {
         if (!ready) return;
-        paused = on === false;
+        paused = settings?.[0]?.applications === false;
         let left = 0;
         form.querySelectorAll('[name="role"]').forEach(r => {
-            const closed = paused || roles?.[r.value]?.open === false;
+            const closed = paused || roles?.find(x => x.role === r.value)?.open === false;
             r.disabled = closed; if (closed) r.checked = false; else left++;
             r.closest(".role").classList.toggle("is-closed", closed);
         });
